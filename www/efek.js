@@ -160,6 +160,7 @@ matahari();
 const vp=new THREE.Matrix4(),lama=new THREE.Matrix4(),uk=new THREE.Vector2();
 let t=0,awal=true;
 window.efek=dt=>{
+ if(window.diMenu)return;
  if(window.polos&&window.gambarPolos){gambarPolos();awal=true;return}
  R.getDrawingBufferSize(uk);
  if(A.width!=uk.x||A.height!=uk.y){A.setSize(uk.x,uk.y);B.setSize(uk.x,uk.y);awal=true}
