@@ -5,7 +5,7 @@ tombol.style.cssText='position:fixed;right:24px;bottom:160px;width:80px;height:8
 document.body.appendChild(tombol);
 
 /* ===== pejalan kaki ===== */
-const orang=[];
+const orang=window.orang=[];
 const s=document.createElement('script');
 s.src='https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/utils/SkeletonUtils.js';
 s.onload=()=>new THREE.GLTFLoader().load('karakter.glb',g=>{
@@ -16,11 +16,11 @@ s.onload=()=>new THREE.GLTFLoader().load('karakter.glb',g=>{
   const mix=new THREE.AnimationMixer(m),a=mix.clipAction(THREE.AnimationClip.findByName(g.animations,'Walk'));
   const laju=1.1+Math.random()*.6;a.timeScale=laju/1.5;a.time=Math.random();a.play();
   scene.add(m);
-  orang.push({m,mix,laju,u:Math.random()*102.4,bx:[0,1,-1,1,0][i%5]*40,bz:[0,0,0,-1,1][i%5]*40});
+  orang.push({m,mix,laju,jalan:a,diam:mix.clipAction(THREE.AnimationClip.findByName(g.animations,"Idle")),u:Math.random()*102.4,bx:[0,1,-1,1,0][i%5]*40,bz:[0,0,0,-1,1][i%5]*40});
  }
 });
 document.head.appendChild(s);
-function jalanin(o,dt){
+function jalanin(o,dt){ if(o.sibuk)return;
  o.u=(o.u+o.laju*dt)%102.4;
  const k=o.u/25.6|0,t=o.u%25.6-12.8,e=12.8;
  const[x,z,h]=[[t,-e,Math.PI/2],[e,t,0],[-t,e,-Math.PI/2],[-e,-t,Math.PI]][k];
@@ -76,7 +76,7 @@ function nyetir(dt){
  h-=belok*1.8*dt*Math.max(-1,Math.min(1,v/7));
  const p=mobil.g.position,x=p.x+Math.sin(h)*v*dt,z=p.z+Math.cos(h)*v*dt;
  const tabrak=[-1.7,0,1.7].some(d=>hit(x+Math.sin(h)*d,z+Math.cos(h)*d,.9));
- if(tabrak||Math.abs(x)>180||Math.abs(z)>180)v*=-.25;else p.set(x,p.y,z);
+ if(tabrak||Math.abs(x)>300||Math.abs(z)>300)v*=-.25;else p.set(x,p.y,z);
  mobil.g.rotation.y=h+(mobil.fer?Math.PI:0);
 }
 function update(dt){

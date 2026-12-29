@@ -25,7 +25,7 @@ async function mulai(){
   d.position.set(x,y,z);d.scale.set(sx,sy,sz);d.rotation.y=rot;d.updateMatrix();
   (antre[n]=antre[n]||[]).push(d.matrix.clone());
  }
- for(let i=-4;i<=4;i++)for(let j=-4;j<=4;j++){
+ for(let i=-7;i<=7;i++)for(let j=-4-3;j<=7;j++){
   const x=i*40,z=j*40,taman=(i*7+j*3)%5===0;
   if(taman){
    for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){

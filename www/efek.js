@@ -8,7 +8,7 @@ const hash=(x,y)=>{const s=Math.sin(x*127.1+y*311.7)*43758.5453;return s-Math.fl
 const g=new THREE.PlaneGeometry(1100,1100,150,150);g.rotateX(-Math.PI/2);
 const p=g.attributes.position,col=[],c=new THREE.Color();
 for(let i=0;i<p.count;i++){
- const x=p.getX(i),z=p.getZ(i),r=Math.hypot(x,z),k=THREE.MathUtils.smoothstep(r,260,430);
+ const x=p.getX(i),z=p.getZ(i),r=Math.hypot(x,z),k=THREE.MathUtils.smoothstep(r,430,540);
  const n=Math.abs(Math.sin(x*.021+Math.sin(z*.013)*2))*.6+Math.abs(Math.sin(z*.047+x*.031))*.3+hash(x,z)*.1;
  const y=k*n*120-4;p.setY(i,y);
  c.set(y>75?0xeef3ff:y>35?0x5d554c:0x35512a);col.push(c.r,c.g,c.b);

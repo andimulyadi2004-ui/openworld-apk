@@ -1,6 +1,6 @@
 (()=>{
 const A=new (window.AudioContext||window.webkitAudioContext)();
-const utama=A.createGain();utama.connect(A.destination);
+const utama=A.createGain();utama.connect(A.destination);window.utama=utama;utama.gain.value=0;
 const buf={},loop={};let mati=false,vLama=0;
 function putar(nama,vol,ulang){
  const s=A.createBufferSource(),g=A.createGain();
@@ -60,4 +60,5 @@ setInterval(()=>{
 },60);
 for(const e of['pointerup','touchend','click'])addEventListener(e,()=>{if(A.state!='running')A.resume()},true);
 setInterval(function cekSuara(){b.textContent=mati?'🔇':A.state!='running'?'👆':loop.hujan?'🔊':'⏳'},300);
+setInterval(()=>{utama.gain.value=(mati||window.diMenu)?0:1},100);
 })();

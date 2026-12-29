@@ -108,7 +108,7 @@ for(let i=0;i<30;i++){
 /* karakter */
 const player=new THREE.Group();player.position.set(S/2,0,8);scene.add(player);
 let mixer,act={};
-new THREE.GLTFLoader().load('karakter.glb',g=>{
+window.muatKarakter=(url,olah)=>new THREE.GLTFLoader().load(url,g=>{olah(g);
  g.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.frustumCulled=false}});
  player.add(g.scene);mixer=new THREE.AnimationMixer(g.scene);
  for(const n of['Idle','Walk','Run']){
@@ -157,8 +157,8 @@ R.setAnimationLoop(()=>{
   dir+=d*Math.min(1,dt*10);
  }
  const nx=p.x+Math.sin(dir)*speed*dt,nz=p.z+Math.cos(dir)*speed*dt;
- if(!hit(nx,p.z))p.x=Math.max(-180,Math.min(180,nx));
- if(!hit(p.x,nz))p.z=Math.max(-180,Math.min(180,nz));
+ if(!hit(nx,p.z))p.x=Math.max(-400,Math.min(400,nx));
+ if(!hit(p.x,nz))p.z=Math.max(-400,Math.min(400,nz));
  player.rotation.y=dir+Math.PI;
 
  if(mixer){
@@ -187,9 +187,12 @@ R.setAnimationLoop(()=>{
 <script src="preset.js"></script>
 <script src="models.js"></script>
 <script src="game.js"></script>
-<script src="suara.js"></script>
+<script src="suara.js?v=2"></script>
 <script src="layar.js"></script>
 <script src="polos.js"></script>
 <script src="setir.js"></script>
+<script src="dunia.js"></script>
+<script src="perabot.js"></script>
+<script src="pilih.js?v=2"></script>
 </body>
 </html>
