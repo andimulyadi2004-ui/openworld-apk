@@ -37,8 +37,8 @@ async function mulai(){
    taruh('pavement',x,-.02,z,28,1,28);
    for(const a of[-6,6])for(const b of[-6,6]){
     const n=nama[Math.random()*5|0],t=n=='building-garage'?11:9;
-    taruh(n,x+a,0,z+b,9,t,9,(Math.random()*4|0)*Math.PI/2);
-    walls.push([x+a-4.5,x+a+4.5,z+b-4.5,z+b+4.5]);
+    {const s=Math.sign(a),gr=n=="building-garage";taruh(n,x+a,0,z+b,9,t,9,s*Math.PI/2);(window.pintuKota=window.pintuKota||[]).push({x:x+a+s*3.65,z:z+b+(gr?0:s*1.78),s,gr,lantai:{a:2,b:3,c:3,d:2}[n.slice(-1)]||1});}
+    walls.push([x+a-3.7,x+a+3.7,z+b-3.7,z+b+3.7]);
    }
   }
   taruh('road-intersection',x+20,.02,z+20,12,1,12);

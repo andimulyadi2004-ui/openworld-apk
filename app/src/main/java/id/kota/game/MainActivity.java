@@ -45,6 +45,7 @@ public class MainActivity extends Activity {
         if (p.endsWith(".html")) return "text/html";
         if (p.endsWith(".js")) return "application/javascript";
         if (p.endsWith(".wasm")) return "application/wasm";
+        if (p.endsWith(".mp3")) return "audio/mpeg";
         if (p.endsWith(".png")) return "image/png";
         if (p.endsWith(".ogg")) return "audio/ogg";
         return "application/octet-stream";

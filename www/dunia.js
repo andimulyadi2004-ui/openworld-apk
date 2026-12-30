@@ -18,16 +18,9 @@ const atap=new THREE.Mesh(new THREE.PlaneGeometry(10,10),mat(0xf4f0e8));atap.rot
 kotak(ruang,1.3,2.3,.05,0x6b4a2e,0,1.15,RZ+4.87);
 const lampu=new THREE.PointLight(0xffe0b0,0,14);lampu.position.set(0,2.8,RZ);scene.add(lampu);
 const tembok=[[-5.3,5.3,RZ-5.3,RZ-4.85],[-5.3,5.3,RZ+4.85,RZ+5.3],[-5.3,-4.85,RZ-5,RZ+5],[4.85,5.3,RZ-5,RZ+5],
- [-3.9,-1.3,RZ-4.6,RZ-3.3],[1.9,4.2,RZ-4,RZ-1.9],[-4.6,-3.6,RZ+3.5,RZ+4.5]];
+ ];
 
-const pintu=[[40,0],[-40,0],[0,40],[0,-40],[40,40],[-40,-40]].filter(([x,z])=>(x/40*7+z/40*3)%5!==0).map(([bx,bz],i)=>{
- const x=bx-10.62,z=bz-6,g=new THREE.Group();g.position.set(x,0,z-.7);
- const daunPintu=kotak(g,.12,2.3,1.4,[0x7a3b1d,0x1d5c7a,0x2f6b2f][i%3],0,1.15,.7);
- kotak(g,.08,.15,.15,0xf2c14e,-.1,1.1,1.2);scene.add(g);
- const tanda=new THREE.Mesh(new THREE.ConeGeometry(.3,.6,8),new THREE.MeshBasicMaterial({color:0xf2b33d}));
- tanda.rotation.x=Math.PI;tanda.position.set(x-.2,3.1,z);scene.add(tanda);
- return{x,z,g,tanda,nama:['Rumah','Toko','Kafe'][i%3],warna:[0xe8dcc4,0xbfdccb,0xe6b8a0][i%3]};
-});
+const pintu=window.pintuKota=window.pintuKota||[];
 
 /* ===== pose tulang ===== */
 let simpan=[];
@@ -53,6 +46,7 @@ function ambil(o){
  if(!o.sibuk){o.sibuk=true;o.asal=o.m.position.clone()}
  npc=o;o.t=0;o.jalan.stop();o.diam.reset().play();
 }
+window.tendangNPC=o=>{dekat=o;lakukan('Tendang')};
 function lakukan(n){
  if(n=='Masuk'||n=='Keluar'){pindah={t:0,p:dekat||dalam,masuk:n=='Masuk',awal:player.position.clone(),sudah:false};bunyi('toggle');return}
  if(!dekat||!dekat.m)return;
@@ -78,30 +72,29 @@ function update(dt){
  if(!dalam)orang.forEach((o,i)=>{if(!o.sibuk&&o.m.position.distanceTo(p)>100){o.bx=Math.round(p.x/40)*40+[0,40,-40,0,40][i%5];o.bz=Math.round(p.z/40)*40+[0,0,0,-40,40][i%5]}});
  dekat=null;
  if(bebas&&!pindah){
-  if(dalam){tombol(Math.hypot(p.x,p.z-RZ-4)<2?['Keluar']:[])}
+  if(dalam){tombol(Math.hypot(p.x,p.z-RZ-4)<2&&!window.lantaiKe?['Keluar']:[])}
   else{
-   const d=pintu.find(q=>Math.hypot(p.x-q.x,p.z-q.z)<2.6);
+   const d=pintu.find(q=>Math.hypot(p.x-q.x,p.z-q.z)<1.9);
    const o=orang.find(o=>Math.hypot(p.x-o.m.position.x,p.z-o.m.position.z)<2.8);
    dekat=d||o||null;
-   tombol(d?['Masuk']:o?['Ngobrol','Tendang','Angkat tangan']:[]);
+   tombol(d?['Masuk']:o?['Ngobrol','Angkat tangan']:[]);
   }
  }else tombol([]);
- pintu.forEach(q=>q.tanda.position.y=3.1+Math.sin(performance.now()/300)*.15);
 
  /* animasi masuk / keluar */
  if(pindah){
   const s=pindah,d=s.p;s.t+=dt;speed=0;
   if(s.t<1&&bobot){
-   const tuju=s.masuk?new V(d.x-.6,0,d.z):new V(0,0,RZ+4.3);
+   const tuju=s.masuk?new V(d.x+.25*d.s,0,d.z):new V(0,0,RZ+4.3);
    p.lerpVectors(s.awal,tuju,Math.min(1,s.t/.7));
    dir=Math.atan2(tuju.x-s.awal.x,tuju.z-s.awal.z);player.rotation.y=dir+Math.PI;bobot('Walk');
-   if(s.masuk)d.g.rotation.y=-1.6*Math.min(1,s.t/.8);
+   if(s.masuk)window.bukaPintu&&bukaPintu(d,Math.min(1,s.t/.8));
   }
   gelap.style.opacity=s.t<1?Math.max(0,(s.t-.6)/.4):Math.max(0,1-(s.t-1.1)/.5);
   if(s.t>=1&&!s.sudah){
-   s.sudah=true;d.g.rotation.y=0;bunyi('land');
-   if(s.masuk){dalam=d;p.set(0,0,RZ+3.3);dir=Math.PI;yaw=0;pitch=.25;jarakLama=dist;dist=2.6;lampu.intensity=1.3;dinding.forEach(w=>w.material.color.set(d.warna))}
-   else{dalam=null;p.set(d.x-1.4,0,d.z);dir=-Math.PI/2;yaw=Math.PI/2;dist=jarakLama;lampu.intensity=0}
+   s.sudah=true;window.bukaPintu&&bukaPintu(null);bunyi('land');
+   if(s.masuk){dalam=d;p.set(0,0,RZ+3.3);dir=Math.PI;yaw=0;pitch=.25;jarakLama=dist;dist=2.6;lampu.intensity=1.3;window.isiRumah&&isiRumah(d)}
+   else{dalam=null;p.set(d.x+1.5*d.s,0,d.z);dir=d.s*Math.PI/2;yaw=dir;dist=jarakLama;lampu.intensity=0}
    player.rotation.y=dir+Math.PI;
   }
   if(s.t>1.6){pindah=null;gelap.style.opacity=0}
@@ -109,7 +102,7 @@ function update(dt){
 
  /* pose pemain */
  const hp=player.rotation.y-Math.PI;
- if(aksi&&ta<(aksi=='Ngobrol'?3:1.8)){
+ if(aksi&&!jx&&!jy&&ta<(aksi=='Ngobrol'?3:1.8)){
   if(npc){dir=Math.atan2(npc.m.position.x-p.x,npc.m.position.z-p.z);player.rotation.y=dir+Math.PI}
   if(aksi=='Tendang')tendang(player,hp,ta);
   if(aksi=='Angkat tangan')angkat(player,hp,Math.min(1,ta*4));

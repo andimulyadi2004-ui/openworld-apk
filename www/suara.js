@@ -51,8 +51,8 @@ setInterval(()=>{
  for(const n of['engine','engine-motorcycle'])
   atur(n,setir&&n==mesin?.25+Math.min(v,24)/60:0,.6+v/16);
  atur('skid',setir&&v>11&&Math.abs(jx)>.7?.35:0);
- atur('walking',!setir&&speed>.4?3:0,speed>3?1.6:1);
- atur('ambience',setir?.4:.9);
+ atur('walking',!setir&&speed>.4?0:0,speed>3?1.6:1);
+ atur('ambience',player.position.z>340?0:setir?.4:.9);
  const basah=[...document.querySelectorAll('button')].some(x=>x.textContent=='Cerah');
  atur('hujan',basah?.18:0);
  if(setir&&Math.abs(vLama)>5&&s.v*vLama<0)putar('impact',Math.min(1,Math.abs(vLama)/15),false);

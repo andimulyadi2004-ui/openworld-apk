@@ -178,21 +178,33 @@ R.setAnimationLoop(()=>{
   if(hit(x,z,.2))break;
   cx=x;cz=z;cy=1.5+Math.sin(pitch)*d;
  }
- cam.position.set(cx,Math.max(.3,cy),cz);cam.lookAt(look);
+ cam.position.set(cx,Math.min(p.z>340?2.8:999,Math.max(.3,cy)),cz);cam.lookAt(look);window.dekatKamera&&dekatKamera(p,yaw);
  sun.position.copy(p).add(sunOff);sun.target.position.copy(p);
  window.efek?efek(dt):R.render(scene,cam);
 });
 </script>
 <script src="efek.js?v=2"></script>
 <script src="preset.js"></script>
-<script src="models.js"></script>
+<script src="models.js?v=6"></script>
 <script src="game.js"></script>
-<script src="suara.js?v=2"></script>
+<script src="suara.js?v=4"></script>
 <script src="layar.js"></script>
 <script src="polos.js"></script>
 <script src="setir.js"></script>
-<script src="dunia.js"></script>
-<script src="perabot.js"></script>
+<script src="dunia.js?v=6"></script>
+<script src="perabot.js?v=3"></script>
 <script src="pilih.js?v=2"></script>
+<script src="item.js?v=6"></script>
+<script src="dalam.js"></script>
+<script src="langkah.js?v=2"></script>
+<script src="atur.js"></script>
+<script src="kamera.js"></script>
+<script src="polisi.js?v=3"></script>
+<script src="tembak.js"></script>
+<script src="pegangan.js"></script>
+<script src="tendang.js"></script>
+<script src="lantai.js?v=9"></script>
+<script src="multi.js"></script>
+<script src="batas.js"></script>
 </body>
 </html>
